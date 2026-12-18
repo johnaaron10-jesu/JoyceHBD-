@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Joyce Mary J — 19.12</title>
+  <meta name="description" content="A blue & lily birthday scrapbook made with love for my sister, Joyce Mary J, on December 19." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient floating petals / click sparkles container -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Floating Mini Audio Toggle (visible after hero) -->
+  <button id="floating-audio-btn" class="floating-audio-btn" type="button" aria-label="Toggle birthday melody">
+    <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="floating-audio-label">Play Melody</span>
+  </button>
+
+  <!-- Subtle Chapter Nav Pills -->
+  <nav class="chapter-nav" aria-label="Scrapbook chapters">
+    <a href="#hero" data-section="hero" title="Opening" class="active"><span></span></a>
+    <a href="#letter" data-section="letter" title="Letter &amp; Film Strip"><span></span></a>
+    <a href="#garden" data-section="garden" title="Lily Garden"><span></span></a>
+    <a href="#album" data-section="album" title="Memory Book"><span></span></a>
+    <a href="#finale" data-section="finale" title="Finale"><span></span></a>
+  </nav>
+
+  <!-- =========================================================
+       SECTION 1: BLUE GINGHAM HERO (Matches 00:00 - 00:08)
+       ========================================================= -->
+  <header id="hero" class="hero-section">
+    <div class="hero-overlay-glow" aria-hidden="true"></div>
+
+    <!-- Corner lily watercolor accents -->
+    <img src="assets/art/lily-single.png" alt="" class="hero-lily hero-lily-left" aria-hidden="true" />
+    <img src="assets/art/lily-single.png" alt="" class="hero-lily hero-lily-right" aria-hidden="true" />
+
+    <!-- Animated 3D fluttering butterflies dancing over the typography -->
+    <div class="butterfly-stage" id="hero-butterflies" aria-hidden="true"></div>
+
+    <!-- Top date badge -->
+    <div class="hero-top-pill">
+      <span class="sparkle-dot">✦</span>
+      <span>19 . 12 . 2026</span>
+      <span class="dot-sep">•</span>
+      <span>For My Sister</span>
+      <span class="sparkle-dot">✦</span>
+    </div>
+
+    <div class="hero-inner">
+      <!-- Centered Script Title -->
+      <div class="hero-title-block">
+        <p class="hero-eyebrow">A little blue scrapbook for</p>
+        <h1 class="hero-script">
+          <span class="script-line-1">Happy Birthday</span>
+          <span class="script-line-2">Joyce Mary J</span>
+        </h1>
+        <p class="hero-subtitle">my own sister, my lifelong friend, and the heart of our home</p>
+      </div>
+
+      <!-- Interactive Polaroid Card + Mini Note (matches 00:06 reveal) -->
+      <div class="hero-polaroid-cluster">
+        <button type="button" class="polaroid-trigger" id="hero-note-btn" aria-expanded="false" aria-controls="hero-note-card">
+          <span class="tape tape-top-blue" aria-hidden="true"></span>
+          <span class="polaroid-frame">
+            <img src="assets/photos/joyce-05.jpg" alt="Joyce Mary J smiling in a maroon and yellow half-saree" />
+          </span>
+          <span class="polaroid-caption">19 Dec • Open my note ✿</span>
+        </button>
+
+        <div class="hero-mini-note" id="hero-note-card" role="region" aria-label="Birthday mini note">
+          <button type="button" class="note-close" id="hero-note-close" aria-label="Close note">×</button>
+          <p class="note-salutation">Happy Birthday, Joyce,</p>
+          <p class="note-body">
+            From silly sibling fights to the loudest laughs at home, life is so much warmer simply because I grew up with you as my sister. May your new year bloom as gracefully as a blue lily.
+          </p>
+          <p class="note-sign">— Always, Your Brother 💙</p>
+        </div>
+      </div>
+
+      <!-- Vinyl Record & Mini Music Player Card (matches right side 00:00-00:07) -->
+      <aside class="vinyl-widget" aria-label="Birthday music player">
+        <div class="vinyl-disc-wrap" id="vinyl-disc" aria-hidden="true">
+          <div class="vinyl-grooves"></div>
+          <div class="vinyl-label">
+            <img src="assets/photos/joyce-03-upright.jpg" alt="" />
+          </div>
+          <div class="vinyl-spindle"></div>
+        </div>
+        <div class="vinyl-player-card">
+          <div class="player-cover">
+            <img src="assets/photos/joyce-01.jpg" alt="Joyce collage cover" />
+          </div>
+          <div class="player-meta">
+            <strong>Magale</strong>
+            <span>Harini • Sai Abhyankkar</span>
+            <div class="player-controls">
+              <button type="button" class="play-btn" id="main-play-btn" aria-label="Play Magale">
+                <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              </button>
+              <span class="eq-mini" id="player-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="play-hint" id="play-status-text">Press play</span>
+            </div>
+            <div class="player-extra-links">
+              <label class="audio-file-chip" title="Load your local Magale MP3 file">
+                <input type="file" id="audio-file-input" accept="audio/*" hidden />
+                <span>♪ Load MP3</span>
+              </label>
+              <a class="audio-ext-link" href="https://www.youtube.com/results?search_query=Magale+Sai+Abhyankkar+Harini+Baththa" target="_blank" rel="noopener noreferrer">Official ↗</a>
+            </div>
+          </div>
+          <audio id="song-audio" src="assets/audio/magale.mp3" loop preload="metadata"></audio>
+        </div>
+      </aside>
+    </div>
+
+    <a href="#letter" class="scroll-cue">
+      <span>Scroll down to unwrap</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION 2: WATERCOLOR LETTER & 35MM FILM STRIP (00:08 - 00:13)
+         ========================================================= -->
+    <section id="letter" class="letter-section">
+      <!-- Ornate Vintage Corner Filigrees -->
+      <svg class="ornate-corner ornate-tl" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M14 166V38C14 24 24 14 38 14H166" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 146V48C26 35 35 26 48 26H146" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+        <path d="M14 14C34 14 48 28 48 48C28 48 14 34 14 14Z" fill="currentColor" opacity="0.28"/>
+        <path d="M44 14C56 14 68 20 74 32C62 32 52 26 48 14" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M14 44C14 56 20 68 32 74C32 62 26 52 14 48" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="38" cy="38" r="4" fill="currentColor" opacity="0.7"/>
+        <circle cx="14" cy="96" r="2.5" fill="currentColor" opacity="0.6"/>
+        <circle cx="96" cy="14" r="2.5" fill="currentColor" opacity="0.6"/>
+        <path d="M110 14C122 14 126 24 134 24C142 24 148 14 158 14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M14 110C14 122 24 126 24 134C24 142 14 148 14 158" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <svg class="ornate-corner ornate-tr" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M14 166V38C14 24 24 14 38 14H166" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 146V48C26 35 35 26 48 26H146" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+        <path d="M14 14C34 14 48 28 48 48C28 48 14 34 14 14Z" fill="currentColor" opacity="0.28"/>
+        <circle cx="38" cy="38" r="4" fill="currentColor" opacity="0.7"/>
+      </svg>
+      <svg class="ornate-corner ornate-bl" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M14 166V38C14 24 24 14 38 14H166" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 146V48C26 35 35 26 48 26H146" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+        <path d="M14 14C34 14 48 28 48 48C28 48 14 34 14 14Z" fill="currentColor" opacity="0.28"/>
+        <circle cx="38" cy="38" r="4" fill="currentColor" opacity="0.7"/>
+      </svg>
+
+      <div class="letter-grid">
+        <!-- Left: Torn-edge parchment letter -->
+        <article class="parchment-letter reveal-on-scroll">
+          <span class="washi-tape washi-left" aria-hidden="true"></span>
+          <span class="washi-tape washi-right" aria-hidden="true"></span>
+          <p class="letter-date">December 19 • A Letter From Your Brother</p>
+          <h2 class="letter-heading">Dearest Joyce,</h2>
+          <div class="letter-copy">
+            <p>
+              People spend their whole lives looking for someone who truly knows them — their moods, their silly habits, their unspoken worries. I got lucky on day one, because I was born with you as my own sister.
+            </p>
+            <p>
+              You have this quiet way of turning ordinary days at home into memories I’ll carry forever. From our goofy sunglasses selfies to the endless teasing, even on the days we argue over nothing, there is never a moment I’m not proud to call you my sister.
+            </p>
+            <p>
+              Like a white and blue lily, may your life stay pure, brave, calm, and full of grace. Chase every dream without shrinking yourself for anyone — and whenever the world feels a little too loud, remember you always have a brother standing right behind you.
+            </p>
+            <p class="letter-closing">
+              Here’s to your brightest chapter yet.<br />
+              <span class="letter-signature">With all my love, always,<br />Your Brother</span>
+            </p>
+          </div>
+          <div class="letter-seal" aria-hidden="true">
+            <span>J • 19.12</span>
+          </div>
+        </article>
+
+        <!-- Right: Vertical Cinematic Film Strip -->
+        <div class="film-strip-column reveal-on-scroll">
+          <div class="film-strip-sticker">
+            <img src="assets/photos/joyce-03-upright.jpg" alt="Joyce and brother candid selfie" />
+            <span>Us, always ♡</span>
+          </div>
+
+          <div class="film-strip" aria-label="Sister photo film strip">
+            <div class="film-track">
+              <button type="button" class="film-frame lightbox-trigger" data-src="assets/photos/joyce-06-clean.jpg" data-caption="That smile that instantly lights up every room — sibling snapshot.">
+                <img src="assets/photos/joyce-06-clean.jpg" alt="Black and white smiling selfie of Joyce and her brother" style="object-position: center 32%;" />
+              </button>
+              <button type="button" class="film-frame lightbox-trigger" data-src="assets/photos/joyce-07-clean.jpg" data-caption="Iconic peace sign &amp; fearless energy — never change, Joyce.">
+                <img src="assets/photos/joyce-07-clean.jpg" alt="Joyce making a peace sign in black and white" style="object-position: center 42%;" />
+              </button>
+              <button type="button" class="film-frame lightbox-trigger" data-src="assets/photos/joyce-02.jpg" data-caption="A flower behind your ear and sparkle in your eyes.">
+                <img src="assets/photos/joyce-02.jpg" alt="Close-up of Joyce with a yellow flower behind her ear" style="object-position: center 40%;" />
+              </button>
+              <button type="button" class="film-frame lightbox-trigger" data-src="assets/photos/joyce-08-crop.jpg" data-caption="Matching shades, unmatched sibling energy.">
+                <img src="assets/photos/joyce-08-crop.jpg" alt="Joyce and her brother wearing matching white sunglasses" style="object-position: center 36%;" />
+              </button>
+              <button type="button" class="film-frame lightbox-trigger" data-src="assets/photos/joyce-10-clean.jpg" data-caption="Soft heart, gentle soul — December 19's finest.">
+                <img src="assets/photos/joyce-10-clean.jpg" alt="Joyce soft monochrome portrait with little hearts" style="object-position: center 40%;" />
+              </button>
+            </div>
+          </div>
+
+          <!-- Gorgeous Lily Bouquet overlapping bottom -->
+          <img src="assets/art/lily-bouquet.png" alt="Watercolor bouquet of white and blue lilies" class="letter-bouquet" />
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: "HOW LIFE TURNED BRIGHTER" & BLOOMING LILY GARDEN (00:13 - 00:22)
+         ========================================================= -->
+    <section id="garden" class="garden-section">
+      <!-- Diagonal muted blue watermark ribbon (echoing the video's paper strip) -->
+      <div class="watermark-strip" aria-hidden="true">
+        <div class="watermark-row">sister • joyce • lily • family • always • forever • december 19 • sister • joyce • lily •</div>
+        <div class="watermark-row">always • forever • sister • joyce • graceful • kind • radiant • always • forever • sister •</div>
+        <div class="watermark-row">joyce mary j • best sister • home • laughter • blessings • joyce mary j • best sister •</div>
+      </div>
+
+      <div class="garden-grid">
+        <!-- Left Collage Column -->
+        <div class="collage-col reveal-on-scroll">
+          <h2 class="collage-heading">
+            <span class="serif-top">How life turned</span>
+            <span class="script-accent">brighter with you...</span>
+          </h2>
+
+          <div class="sibling-collage-stage">
+            <button type="button" class="collage-photo collage-photo-main lightbox-trigger" data-src="assets/photos/joyce-03-upright.jpg" data-caption="My sister, my partner-in-crime, my home team.">
+              <span class="tape tape-top-blue" aria-hidden="true"></span>
+              <img src="assets/photos/joyce-03-upright.jpg" alt="Joyce Mary J and her brother smiling together" />
+              <span class="mini-cap">My forever teammate</span>
+            </button>
+
+            <button type="button" class="collage-photo collage-photo-sub lightbox-trigger" data-src="assets/photos/joyce-08-crop.jpg" data-caption="Two shades of cool — the sibling duo nobody can top.">
+              <img src="assets/photos/joyce-08-crop.jpg" alt="Matching white sunglasses sibling selfie" />
+            </button>
+
+            <img src="assets/art/lily-bouquet.png" alt="" class="collage-lily-sticker" aria-hidden="true" />
+            <span class="blue-heart-sticker h1" aria-hidden="true">💙</span>
+            <span class="blue-heart-sticker h2" aria-hidden="true">✦</span>
+          </div>
+
+          <div class="reasons-wrap">
+            <button type="button" class="reason-pill active" data-reason="0">
+              <span>01</span> You make home feel like home
+            </button>
+            <button type="button" class="reason-pill" data-reason="1">
+              <span>02</span> Loudest laughs in hard times
+            </button>
+            <button type="button" class="reason-pill" data-reason="2">
+              <span>03</span> Pure heart, unshakeable grace
+            </button>
+            <p class="reason-detail" id="reason-detail-text">
+              Even on the busiest days, just knowing you're my sister brings a calm comfort nothing else in the world could replace.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Interactive Blooming Lily Garden -->
+        <div class="lily-garden-col" id="lily-garden-stage" role="region" aria-label="Interactive blooming lily garden">
+          <div class="garden-hint-chip">
+            <span>✿</span> Tap anywhere in this garden to bloom a lily
+          </div>
+          <div class="garden-soil-glow" aria-hidden="true"></div>
+          <div class="bloom-container" id="bloom-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: OPEN HARDCOVER MEMORY BOOK / FLIPBOOK (00:23 - 00:30)
+         ========================================================= -->
+    <section id="album" class="album-section">
+      <div class="album-header reveal-on-scroll">
+        <p class="album-eyebrow">Our Scrapbook Journal</p>
+        <h2 class="album-title">Pages of <span>Joyce Mary J</span></h2>
+        <p class="album-subtitle">Flip through our favorite chapters together</p>
+      </div>
+
+      <div class="book-shell reveal-on-scroll">
+        <button type="button" class="book-nav-btn book-prev" id="book-prev" aria-label="Previous spread">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <div class="open-book" id="open-book" tabindex="0" aria-label="Open scrapbook memory book">
+          <div class="book-cover-edge" aria-hidden="true"></div>
+          <div class="book-spine-shadow" aria-hidden="true"></div>
+
+          <!-- Left Page -->
+          <div class="book-page book-page-left" id="page-left">
+            <div class="page-inner">
+              <div class="page-photo-frame lightbox-trigger" id="left-photo-btn">
+                <img id="left-photo" src="assets/photos/joyce-06-clean.jpg" alt="" />
+              </div>
+              <h3 class="page-title" id="left-title">The Sibling Bond</h3>
+              <p class="page-text" id="left-text"></p>
+              <div class="page-footer">
+                <span class="page-date" id="left-date"></span>
+                <span class="page-num" id="left-num">01</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Page -->
+          <div class="book-page book-page-right" id="page-right">
+            <div class="page-inner">
+              <div class="page-photo-frame lightbox-trigger" id="right-photo-btn">
+                <img id="right-photo" src="assets/photos/joyce-08-crop.jpg" alt="" />
+              </div>
+              <h3 class="page-title" id="right-title">Unmatched Duo</h3>
+              <p class="page-text" id="right-text"></p>
+              <div class="page-footer">
+                <span class="page-num" id="right-num">02</span>
+                <span class="page-date" id="right-date"></span>
+              </div>
+            </div>
+          </div>
+
+          <img src="assets/art/lily-single.png" alt="" class="book-corner-lily" aria-hidden="true" />
+        </div>
+
+        <button type="button" class="book-nav-btn book-next" id="book-next" aria-label="Next spread">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="book-controls-bar">
+        <div class="book-dots" id="book-dots" role="tablist" aria-label="Select book spread"></div>
+        <button type="button" class="wish-trigger-btn" id="open-wish-btn">
+          <span>✨</span> Make a Birthday Wish
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: SPOTLIGHT & MIDNIGHT BLUE LILY FINALE (00:30 - 00:43)
+         ========================================================= -->
+    <section id="finale" class="finale-section">
+      <!-- Emotional Full-Bleed Portrait Banner (00:30 - 00:33) -->
+      <div class="spotlight-band">
+        <img src="assets/photos/joyce-04-clean.jpg" alt="Portrait of Joyce Mary J in golden light" class="spotlight-bg-img" />
+        <div class="spotlight-vignette" aria-hidden="true"></div>
+        <div class="spotlight-copy reveal-on-scroll">
+          <p class="spotlight-script">the rarest blessing</p>
+          <p class="spotlight-serif">in every chapter of my life</p>
+          <span class="spotlight-tag">JOYCE MARY J • 19 DECEMBER</span>
+        </div>
+      </div>
+
+      <!-- Deep Midnight Blue Closing Lily Garden (00:33 - 00:43) -->
+      <div class="midnight-banner">
+        <div class="stars-layer" id="midnight-stars" aria-hidden="true"></div>
+        <div class="midnight-butterfly-layer" id="midnight-butterflies" aria-hidden="true"></div>
+
+        <div class="midnight-text reveal-on-scroll">
+          <p class="midnight-kicker">Today, tomorrow &amp; always</p>
+          <h2 class="midnight-script">
+            Happy Birthday<br />
+            <span>Joyce Mary J</span>
+          </h2>
+          <p class="midnight-note">
+            May your year unfold softly with peace, courage, laughter, and blooms of blue &amp; white lilies.
+          </p>
+          <div class="midnight-actions">
+            <button type="button" class="replay-confetti-btn" id="celebrate-btn">Shower Petals &amp; Wishes ✿</button>
+            <a href="#hero" class="back-top-link">Back to top ↑</a>
+          </div>
+        </div>
+
+        <img src="assets/art/lily-border-night.jpg" alt="Row of glowing blue and white lilies against a midnight navy sky" class="midnight-lily-border" />
+
+        <footer class="site-footer">
+          Made with love by your brother · December 19 · My Own Sister, Forever
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lightbox-card">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Close photo">×</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Interactive Birthday Candle / Wish Modal -->
+  <div class="modal-backdrop" id="wish-modal" role="dialog" aria-modal="true" aria-label="Make a birthday wish" hidden>
+    <div class="wish-card">
+      <button type="button" class="modal-close" id="wish-close" aria-label="Close wish card">×</button>
+      <p class="wish-kicker">19 December • Make a Wish</p>
+      <h3 class="wish-title">Close your eyes, Joyce</h3>
+
+      <button type="button" class="candle-stage" id="candle-btn" aria-label="Tap candle to blow it out and make a wish">
+        <div class="cake-glow" aria-hidden="true"></div>
+        <div class="candle">
+          <div class="flame" id="candle-flame"></div>
+          <div class="wick"></div>
+          <div class="candle-body"></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-tier">
+          <span class="cake-label">JMJ</span>
+        </div>
+        <div class="cake-plate"></div>
+      </button>
+
+      <p class="wish-message" id="wish-message">
+        Tap the candle flame to make your birthday wish for the year ahead.
+      </p>
+      <button type="button" class="wish-relight-btn" id="relight-btn" hidden>Light candle again ✨</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
